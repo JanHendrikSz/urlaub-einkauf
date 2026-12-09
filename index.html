@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Einkaufsplan Österreich</title>
+<meta name="description" content="Einfache gemeinsame Einkaufsliste für einen Gruppenurlaub: Jede Person trägt ein, was sie zum Frühstück möchte, schlägt Gerichte zum Kochen vor und wünscht sich Snacks und Getränke. Oben stehen die Mitreisenden, alle Einträge bekommen Herzen von denen, die sie auch möchten, gekaufte Sachen werden abgehakt. Vier Spalten in Rot-Weiß-Rot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* VOICE: locker, einfach, wie ein Zettel am Kühlschrank
+   IDEA: rot-weiß-rote Wanderweg-Markierung
+   PICTURE: die vier Listen selbst, direkt unter dem roten Kopf
+   COLOUR and TYPE: Rot #c8102e, Weiß, Tinte; Barlow Condensed + Barlow
+   LAYOUT: Kopf mit Namensfeld, darunter vier Spalten, auf dem Handy untereinander */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131417);--ink:light-dark(#17181c,#ecebe8);--mute:light-dark(#62656c,#a3a6ad);--line:light-dark(#e6e3df,#2b2e34);--panel:light-dark(#f6f4f1,#1b1d22);--red:#c8102e;--redt:light-dark(#b00d27,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{background:var(--red);color:#fff;padding:26px 0 22px;position:relative;margin-bottom:34px}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:linear-gradient(var(--bg) 0 50%,var(--red) 50%)}
+.brand{display:flex;gap:16px;align-items:center}
+.mark{flex:none;width:44px;height:44px;border-radius:6px;background:linear-gradient(#c8102e 0 33%,#fff 33% 67%,#c8102e 67%);box-shadow:0 0 0 3px #fff}
+h1{font-size:clamp(32px,5vw,48px);text-wrap:balance}
+.sub{margin:4px 0 0;opacity:.9}
+.who{font-size:24px;margin:22px 0 10px}.who span{display:block;font:400 14px Barlow,sans-serif;opacity:.9;margin-top:4px}
+.people{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pc{display:inline-flex;align-items:center;border-radius:99px;border:1px solid rgba(255,255,255,.6);overflow:hidden}
+.pc button{background:none;border:0;border-radius:0;color:#fff;min-height:40px}
+.pc .pn{font-weight:600;padding:0 6px 0 16px}.pc .px{padding:0 12px 0 6px;opacity:.75}
+.pc.on{background:#fff}.pc.on button{color:var(--red)}
+.people form{display:flex;gap:6px}
+.people input{width:170px}
+.top input{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:8px 10px;font:16px Barlow,sans-serif;min-height:44px;color-scheme:dark}
+.top input::placeholder{color:rgba(255,255,255,.75)}
+.top .padd{background:#fff;color:var(--red);border-color:#fff;font-weight:700;font-size:20px;width:44px;padding:0}
+input,button{font:inherit;font-size:16px;color:inherit}
+input{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px;width:100%}
+button{cursor:pointer;border-radius:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg)}
+:focus-visible{outline:3px solid var(--redt);outline-offset:2px}
+.top :focus-visible{outline-color:#fff}
+.note{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:var(--panel);font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:60px}
+.col{background:var(--panel);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.col h2{font-size:28px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.col h2 span{font:500 14px Barlow,sans-serif;color:var(--mute)}
+.col>p{margin:0;color:var(--mute);font-size:14px}
+form{display:flex;gap:6px}
+.add{background:var(--red);border-color:var(--red);color:#fff;font-weight:700;font-size:22px;width:44px;padding:0;flex:none}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line);padding:4px 0}
+li .t{flex:1}
+li b{font-weight:600;overflow-wrap:break-word;hyphens:auto}
+li small{display:block;color:var(--mute);font-size:13px}
+li.done b{text-decoration:line-through;color:var(--mute)}
+.ck{display:flex;align-items:center;justify-content:center;width:36px;height:44px;flex:none}
+.ck input{width:20px;height:20px;min-height:0;accent-color:var(--red)}
+.ib{min-width:40px;padding:0 6px;background:none;border-color:transparent;color:var(--mute);font-size:18px;flex:none}
+.ib:hover{color:var(--ink);border-color:var(--line)}
+.like{font-weight:600;font-size:14px;padding:0 10px;flex:none;white-space:nowrap;color:var(--mute)}
+li .lk{color:var(--redt)}
+.like.on{background:var(--red);color:#fff;border-color:var(--red)}
+.empty{color:var(--mute);font-size:14px;padding:8px 0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 6px 6px 16px;display:flex;gap:12px;align-items:center;z-index:9;box-shadow:0 8px 30px rgba(0,0,0,.25);max-width:calc(100% - 32px)}
+.toast button{white-space:nowrap;flex:none;background:none;color:inherit;border-color:currentColor}
+[hidden]{display:none!important}
+.ro form,.ro li button,.ro li input{pointer-events:none;opacity:.5}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cols{grid-template-columns:minmax(0,1fr)}.people form{flex:1 1 100%}.people input{flex:1;width:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><div><h1>Einkaufsplan Österreich</h1><p class="sub">Jede Person trägt ein, was sie möchte, und liked, worauf sie auch Lust hat.</p></div></div>
+  <h2 class="who">Wer fährt mit? <span>Tippe auf deinen Namen, dann trägst du als diese Person ein und likest.</span></h2>
+  <div class="people" id="people"></div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="note" class="note" hidden></div>
+ <div class="cols" id="cols"></div>
+</main>
+<div id="toast" class="toast" hidden role="status"><span id="tMsg"></span><button id="tUndo">Rückgängig</button></div>
+
+<script type="module">
+// ======= HIER DIE FIREBASE-DATEN EINFÜGEN (Firebase-Konsole > Projekteinstellungen > Deine Apps > Web-App) =======
+const firebaseConfig = {
+  apiKey: "AIzaSyDEbgvIVHocyt7N6KYI24G8pfHFWu-X8u4",
+  authDomain: "urlaub-einkauf.firebaseapp.com",
+  projectId: "urlaub-einkauf",
+  storageBucket: "urlaub-einkauf.firebasestorage.app",
+  messagingSenderId: "239180657014",
+  appId: "1:239180657014:web:fbee78b2e2948866d18a57"
+};
+// ==================================================================================================================
+const FB='https://www.gstatic.com/firebasejs/13.3.0/';
+{
+const CATS=[
+ {k:'fruehstueck',t:'Frühstück',p:'Was brauchst du morgens?',ph:'z. B. Müsli, Hafermilch'},
+ {k:'gerichte',t:'Gerichte',p:'Was wollen wir zusammen kochen? Herz = hätte ich Lust drauf.',ph:'z. B. Kaiserschmarrn'},
+ {k:'snacks',t:'Snacks',p:'Für unterwegs und den Abend.',ph:'z. B. Chips, Nüsse'},
+ {k:'getraenke',t:'Getränke',p:'Wasser, Saft, Kaffee & Co.',ph:'z. B. Apfelschorle'}];
+let items=[],people=[],db=null,mode='wait',me='';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const LK='urlaubs-einkauf-einfach';
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+me=ls.get(LK+'-me')||'';
+const pn=id=>people.find(p=>p.id===id)?.name||'';
+
+function note(t){$('note').textContent=t||'';$('note').hidden=!t}
+function fail(e){if(e&&(e.code==='invalid_argument'||e.code==='permission-denied')){document.body.classList.add('ro');note('Keine Berechtigung zum Speichern. Bitte die Firestore-Regeln und die anonyme Anmeldung in Firebase prüfen.')}else note('Speichern hat gerade nicht geklappt. Bitte gleich nochmal versuchen.')}
+const chains={};
+function queue(id,fn){const p=(chains[id]||Promise.resolve()).then(fn);chains[id]=p.catch(()=>{});return p.catch(fail)}
+function saveLocal(){if(mode==='local')ls.set(LK+'-v2',JSON.stringify({items,people}))}
+function arr(col){return col==='leute'?people:items}
+function put(o,col='eintraege'){const {id,...body}=o;
+ if(mode==='db')return queue(id,()=>fs.setDoc(fs.doc(db,col,id),body));
+ const a=arr(col),i=a.findIndex(x=>x.id===id);if(i<0)a.push(o);else a[i]=o;saveLocal();render()}
+function del(id,col='eintraege'){const o=arr(col).find(x=>x.id===id);if(!o)return;
+ if(mode==='db')queue(id,()=>fs.deleteDoc(fs.doc(db,col,id)));else{if(col==='leute')people=people.filter(x=>x.id!==id);else items=items.filter(x=>x.id!==id);saveLocal();render()}
+ toast('„'+(o.text||o.name)+'“ gelöscht',()=>put(o,col))}
+let tt;function toast(m,undo){$('tMsg').textContent=m;$('toast').hidden=false;$('tUndo').hidden=!undo;$('tUndo').onclick=()=>{undo&&undo();$('toast').hidden=true};clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,6000)}
+
+$('cols').innerHTML=CATS.map(c=>`<section class="col"><h2>${c.t}<span id="n-${c.k}"></span></h2><p>${c.p}</p><form data-cat="${c.k}"><input name="t" maxlength="200" placeholder="${c.ph}" aria-label="${c.t} eintragen" autocomplete="off"><button class="add" aria-label="Hinzufügen">+</button></form><ul id="l-${c.k}"></ul></section>`).join('');
+
+function rPeople(){const ps=people.slice().sort((a,b)=>a.t-b.t);
+ $('people').innerHTML=ps.map(p=>`<span class="pc${p.id===me?' on':''}"><button class="pn" data-me="${esc(p.id)}" aria-pressed="${p.id===me}">${esc(p.name)}</button><button class="px" data-pdel="${esc(p.id)}" aria-label="${esc(p.name)} entfernen">×</button></span>`).join('')+'<form id="fPerson"><input name="t" maxlength="40" placeholder="Name hinzufügen" aria-label="Person hinzufügen" autocomplete="off"><button class="padd" aria-label="Person hinzufügen">+</button></form>'}
+function render(){const a=document.activeElement,keep=a&&a.closest&&a.closest('#fPerson')?a.value:null;
+ rPeople();if(keep!==null){const i=document.querySelector('#fPerson input');i.value=keep;i.focus()}
+ for(const c of CATS){
+ let l=items.filter(x=>x.cat===c.k);
+ l.sort((a,b)=>(a.done-b.done)||((b.likes||[]).length-(a.likes||[]).length)||(a.t-b.t));
+ $('n-'+c.k).textContent=l.length?l.length+(l.length===1?' Eintrag':' Einträge'):'';
+ $('l-'+c.k).innerHTML=l.length?l.map(x=>{const lk=x.likes||[],by=pn(x.who)||(String(x.who||'').length<30&&!/^[a-z0-9]{10,}$/.test(x.who||'')?x.who:'')||'',fans=lk.map(pn).filter(Boolean);
+  return`<li class="${x.done?'done':''}"><label class="ck"><input type="checkbox" data-done="${esc(x.id)}"${x.done?' checked':''} aria-label="${esc(x.text)} ${c.k==='gerichte'?'erledigt':'gekauft'}"></label><div class="t"><b>${esc(x.text)}</b>${by||fans.length?`<small>${by?'von '+esc(by):''}${by&&fans.length?' · ':''}${fans.length?`<span class="lk">♥ ${fans.map(esc).join(', ')}</span>`:''}</small>`:''}</div><button class="like${me&&lk.includes(me)?' on':''}" data-like="${esc(x.id)}" aria-label="${esc(x.text)} gefällt mir">♥ ${fans.length}</button><button class="ib" data-del="${esc(x.id)}" aria-label="${esc(x.text)} löschen">×</button></li>`}).join(''):'<li class="empty">Noch nichts eingetragen.</li>'}}
+
+const needMe=()=>{if(pn(me))return false;note(people.length?'Bitte oben zuerst auf deinen Namen tippen.':'Bitte oben bei „Wer fährt mit?“ zuerst deinen Namen hinzufügen.');return true};
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,inp=f.elements.t,t=inp.value.trim();if(!t)return;
+ if(f.id==='fPerson'){const id=rid();if(!pn(me)){me=id;ls.set(LK+'-me',me)}inp.value='';put({id,name:t,t:Date.now()},'leute');note('');render();return}
+ if(needMe())return;note('');
+ put({id:rid(),cat:f.dataset.cat,text:t,who:me,done:false,likes:[],t:Date.now()});inp.value='';inp.focus()});
+document.addEventListener('change',e=>{const id=e.target.dataset.done;if(!id)return;const o=items.find(x=>x.id===id);if(o)put({...o,done:e.target.checked})});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del)del(b.dataset.del);
+ if(b.dataset.me){me=b.dataset.me===me?'':b.dataset.me;ls.set(LK+'-me',me);note('');render()}
+ if(b.dataset.pdel){if(b.dataset.pdel===me){me='';ls.set(LK+'-me','')}del(b.dataset.pdel,'leute')}
+ if(b.dataset.like){if(needMe())return;const o=items.find(x=>x.id===b.dataset.like);if(!o)return;const l=o.likes||[];put({...o,likes:l.includes(me)?l.filter(x=>x!==me):[...l,me]})}});
+render();
+
+let fs=null;
+(async()=>{
+ const local=msg=>{mode='local';try{const j=JSON.parse(ls.get(LK+'-v2')||'{}');items=j.items||[];people=j.people||[]}catch(e){}note(msg);render()};
+ if(!firebaseConfig.apiKey||!firebaseConfig.projectId)return local('Noch nicht mit Firebase verbunden: Einträge bleiben nur auf diesem Gerät. Bitte oben im Code die Firebase-Daten einfügen.');
+ note('Lade die gemeinsame Liste …');
+ try{
+  const [app,auth,f]=await Promise.all([import(FB+'firebase-app.js'),import(FB+'firebase-auth.js'),import(FB+'firebase-firestore.js')]);
+  const a=app.initializeApp(firebaseConfig);
+  await auth.signInAnonymously(auth.getAuth(a));
+  fs=f;db=f.getFirestore(a);mode='db';
+ }catch(e){console.error(e);return local('Verbindung zu Firebase fehlgeschlagen ('+(e.code||e.message||'Fehler')+'). Einträge bleiben vorerst nur auf diesem Gerät.')}
+ const tm=setTimeout(()=>note('Die gemeinsame Liste ist gerade nicht erreichbar. Einträge werden gespeichert, sobald die Verbindung steht.'),10000);
+ const done=()=>{clearTimeout(tm);if(/Lade|erreichbar/.test($('note').textContent))note('')};
+ fs.onSnapshot(fs.collection(db,'eintraege'),s=>{items=s.docs.map(x=>({...x.data(),id:x.id}));done();render()},e=>{clearTimeout(tm);fail(e)});
+ fs.onSnapshot(fs.collection(db,'leute'),s=>{people=s.docs.map(x=>({...x.data(),id:x.id}));render()},fail);
+})();
+}
+</script>
+</body>
+</html>
