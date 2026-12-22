@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raclette-Abend: Einkaufsplan</title>
+<meta name="description" content="Gemeinsamer Einkaufsplan für unseren Raclette-Abend: Wünsche eintragen, liken und beim Einkaufen abhaken.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffc233">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 25 29 9v16z' fill='%23ffb31a'/%3E%3Ccircle cx='21' cy='20' r='3' fill='%23c97a00'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div>
+        <h1>Raclette-Abend</h1>
+        <p class="sub">Trag ein, was wir einkaufen sollen, und like, worauf du auch Lust hast.</p>
+      </div>
+      <svg class="pan" viewBox="0 0 230 110" aria-hidden="true">
+        <rect x="112" y="38" width="112" height="18" rx="9" fill="#292523"/>
+        <rect x="152" y="38" width="72" height="18" rx="9" fill="#7a4a26"/>
+        <path d="M6 22h116l-10 46q-2 8-10 8H26q-8 0-10-8z" fill="#292523"/>
+        <path d="M2 24q0-9 9-9h106q9 0 9 9 0 8-8 8-6 0-6 8v14q0 7-7 7t-7-7v-9q0-6-6-6t-6 6v31q0 8-8 8t-8-8V45q0-6-6-6t-6 6v7q0 7-7 7t-7-7v-9q0-11-12-11H11q-9 0-9-8z" fill="#fff3c9"/>
+        <circle cx="38" cy="23" r="4" fill="#ffc233"/><circle cx="66" cy="25" r="3" fill="#ffc233"/><circle cx="96" cy="22" r="4" fill="#ffc233"/>
+      </svg>
+    </div>
+    <h2 class="who" id="who">Wer kommt?</h2>
+    <p class="hint" id="hint">Tippe auf deinen Namen. Du trägst dann als diese Person ein und likest.</p>
+    <div class="people">
+      <div class="chips" id="people"></div>
+      <form id="fPerson">
+        <input name="t" maxlength="40" placeholder="Name hinzufügen" aria-label="Person hinzufügen" autocomplete="off" enterkeyhint="done">
+        <button class="add" aria-label="Person hinzufügen">+</button>
+      </form>
+    </div>
+  </div>
+  <svg class="drip" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0h1200v12c-40 0-36 14-62 14s-22-14-58-14c-44 0-34 26-60 26s-20-26-62-26c-50 0-48 10-74 10s-30-10-70-10c-46 0-36 22-60 22s-20-22-64-22c-52 0-44 14-70 14s-26-14-66-14c-42 0-34 27-58 27s-18-27-60-27c-48 0-46 11-72 11s-28-11-66-11c-44 0-36 20-60 20s-20-20-56-20c-26 0-30 8-52 8S20 12 0 12z"/>
+  </svg>
+</header>
+<main class="wrap">
+  <div role="status"><div id="note" class="note"><span id="noteMsg">Lade die gemeinsame Liste …</span><button id="noteBtn" hidden>Nochmal versuchen</button></div></div>
+  <noscript><p class="note">Diese Seite braucht JavaScript. Bitte schalte es in deinem Browser ein und lade die Seite neu.</p></noscript>
+  <div class="cols" id="cols"></div>
+</main>
+<div class="toastbox" role="status"><div id="toast" class="toast" hidden><span id="tMsg"></span><button id="tBtn"></button></div></div>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h2 id="dlgT"></h2>
+  <p id="dlgP"></p>
+  <div class="dlgb"><button id="dlgNo">Abbrechen</button><button id="dlgYes" class="danger">Entfernen</button></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

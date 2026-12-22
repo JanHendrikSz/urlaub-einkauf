@@ -1,0 +1,13 @@
+{
+  "name": "raclette-abend-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "regeln": "cd .. && tests/node_modules/.bin/firebase emulators:exec --project demo-raclette \"node tests/regeln.test.mjs\"",
+    "seite": "cd .. && tests/node_modules/.bin/firebase emulators:exec --config firebase.seite.json --project demo-seite \"node tests/seite.test.mjs\""
+  },
+  "devDependencies": {
+    "firebase": "^13.5.1",
+    "firebase-tools": "^14.27.0"
+  }
+}
