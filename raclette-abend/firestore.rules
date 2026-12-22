@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function angemeldet() {
+      return request.auth != null;
+    }
+
+    function personOk(d) {
+      return d.keys().hasOnly(['name', 't'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 40
+        && d.t is number;
+    }
+
+    function eintragOk(d) {
+      return d.keys().hasOnly(['cat', 'text', 'who', 'done', 'likes', 't'])
+        && d.cat in ['kaese', 'fleisch', 'gemuese', 'beilagen', 'saucen', 'getraenke', 'dessert', 'weiteres']
+        && d.text is string && d.text.size() >= 1 && d.text.size() <= 200
+        && d.who is string && d.who.size() >= 1 && d.who.size() <= 40
+        && d.done is bool
+        && d.likes is list && d.likes.size() <= 50
+        && d.t is number;
+    }
+
+    match /leute/{id} {
+      allow read, delete: if angemeldet();
+      allow create: if angemeldet() && id.size() <= 40 && personOk(request.resource.data);
+    }
+
+    match /eintraege/{id} {
+      allow read, delete: if angemeldet();
+      allow create: if angemeldet() && id.size() <= 40 && eintragOk(request.resource.data);
+      // Nachträglich änderbar sind nur Text, Häkchen und Likes.
+      allow update: if angemeldet() && eintragOk(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text', 'done', 'likes']);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
